@@ -43,7 +43,7 @@ and caveats.
 - Konkani and Bodo are only in the FLORES+ dev split, so they are measured there. Dogri is not in
   FLORES+.
 
-### Tokens per character on FLORES+ (lower is better)
+### Tokens per character on FLORES+
 
 Bold marks the lowest value in each row (ties included). The last column is EKA-1's value in
 Table 15 of the report, which uses Soket's held-out data, so it is not directly comparable.
