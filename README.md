@@ -43,6 +43,40 @@ and caveats.
 - Konkani and Bodo are only in the FLORES+ dev split, so they are measured there. Dogri is not in
   FLORES+.
 
+### Tokens per character on FLORES+ (lower is better)
+
+Bold marks the lowest value in each row (ties included). The last column is EKA-1's value in
+Table 15 of the report, which uses Soket's held-out data, so it is not directly comparable.
+Table 15 has no Bengali-script Manipuri row.
+
+| Language | EKA-1 | Sarvam | Gemma-4 | Qwen3 | Llama 3.1 | EKA-1 in Table 15 |
+|---|---|---|---|---|---|---|
+| English | 0.221 | 0.206 | **0.205** | 0.209 | 0.206 | 0.326 |
+| Hindi | 0.302 | **0.271** | **0.271** | 0.931 | 0.523 | 0.307 |
+| Bengali | 0.318 | **0.254** | **0.254** | 1.076 | 1.212 | 0.331 |
+| Marathi | **0.274** | 0.284 | 0.284 | 0.958 | 0.571 | 0.320 |
+| Telugu | 0.305 | **0.297** | 0.363 | 1.458 | 1.700 | 0.353 |
+| Tamil | **0.257** | 0.258 | 0.258 | 1.095 | 1.348 | 0.321 |
+| Gujarati | 0.326 | **0.321** | 0.399 | 1.472 | 1.647 | 0.368 |
+| Urdu | 0.319 | **0.317** | **0.317** | 0.669 | 0.643 | 0.341 |
+| Kannada | **0.287** | 0.296 | 0.378 | 1.385 | 1.743 | 0.336 |
+| Odia | 0.291 | **0.288** | 0.706 | 1.987 | 2.451 | 0.338 |
+| Malayalam | 0.299 | **0.296** | 0.336 | 1.336 | 1.626 | 0.341 |
+| Punjabi | 0.365 | **0.317** | 0.547 | 1.506 | 1.591 | 0.380 |
+| Assamese | **0.350** | 0.432 | 0.432 | 1.181 | 1.319 | 0.340 |
+| Maithili | **0.323** | 0.343 | 0.343 | 0.936 | 0.543 | 0.380 |
+| Santali | 0.476 | **0.351** | 1.019 | 1.762 | 2.477 | 0.482 |
+| Kashmiri | 0.513 | **0.507** | **0.507** | 0.759 | 0.710 | 0.614 |
+| Nepali | **0.278** | 0.327 | 0.327 | 0.961 | 0.553 | 0.305 |
+| Sindhi | **0.365** | 0.459 | 0.459 | 0.657 | 0.650 | 0.461 |
+| Manipuri (Bengali script) | 0.523 | **0.497** | **0.497** | 1.132 | 1.325 |  |
+| Manipuri (Meitei script) | 2.676 | **0.342** | 1.916 | 2.540 | 2.537 | 1.696 |
+| Sanskrit | **0.324** | 0.374 | 0.374 | 0.971 | 0.558 | 0.374 |
+| Konkani (dev split) | **0.338** | 0.397 | 0.397 | 0.967 | 0.572 | 0.339 |
+| Bodo (dev split) | **0.415** | 0.448 | 0.448 | 0.977 | 0.580 | 0.464 |
+
+![Tokens per character on FLORES+ devtest](results/tokens_per_char.png)
+
 Charts: `results/tokens_per_char.png`, `results/words_per_64k.png`,
 `results/relative_to_EKA-1.png`, `results/report_vs_flores.png`.
 
@@ -52,8 +86,9 @@ Charts: `results/tokens_per_char.png`, `results/words_per_64k.png`,
   other domains (chat, code-mixed text, social media) will differ.
 - Soket's Table 15 uses their own held-out data, so differences from those numbers are
   expected and do not by themselves mean either result is wrong.
-- FLORES+ writes Manipuri in Bengali script (`mni_Beng`). The report's Manipuri result is
-  for Meitei Mayek script, so the two rows are reported separately.
+- FLORES+ has Manipuri in both Bengali script (`mni_Beng`) and Meitei Mayek script
+  (`mni_Mtei`). The report's Manipuri result is for Meitei Mayek, so the two are reported as
+  separate rows.
 - Akshara segmentation is approximate: extended grapheme clusters, merged across a virama.
 - The split metrics use the first 200 sentences per language (`--boundary-sentences`).
 - Tokenizer files can change upstream. Pin `revision` in `TOKENIZERS` for reproducible runs.
