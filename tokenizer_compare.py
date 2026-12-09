@@ -45,10 +45,9 @@ TOKENIZERS = {
                "revision": "b968826d9c46dd6066d109eabc6255188de91218"},
     "Llama-3.1": {"repo": "meta-llama/Llama-3.1-8B",
                "revision": "d04e592bb4f6aa9cfee91e2e20afa771667e1d4b"},
-    # The report compares against Gemma-4. Use a Gemma-4 repo here if one
-    # is available to you so the numbers line up with Table 15.
-    "Gemma": {"repo": "google/gemma-3-4b-it",
-               "revision": "093f9f388b31de276ce2de164bdc2081324b9767"},
+    # Gemma-4, to match the comparison in Table 15 of the EKA-1 report.
+    "Gemma": {"repo": "google/gemma-4-E4B-it",
+               "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c"},
 }
 REFERENCE = "EKA-1"
 
