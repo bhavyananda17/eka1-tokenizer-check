@@ -76,15 +76,21 @@ LANGS = {
     "Nepali": "npi_Deva",
     "Sindhi": "snd_Arab",
     "Dogri": "doi_Deva",
-    "Konkani": "gom_Deva",
     "Manipuri (Bengali script)": "mni_Beng",
     "Manipuri (Meitei script)": "mni_Mtei",
-    "Bodo": "brx_Deva",
     "Sanskrit": "san_Deva",
 }
 
 DATASET = "openlanguagedata/flores_plus"
 SPLIT = "devtest"
+
+# Languages that FLORES+ has only in the dev split. They are loaded from dev,
+# labelled as such, and left out of parity (not parallel with devtest English).
+# Dogri (doi_Deva) is not in FLORES+ at all.
+DEV_ONLY = {
+    "Konkani (dev split)": "gom_Deva",
+    "Bodo (dev split)": "brx_Deva",
+}
 CONTEXT = 65536
 
 # Table 15 of the EKA-1 technical report: tokens per character on Soket's
@@ -138,10 +144,10 @@ def load_tokenizer(repo, revision=None, trust_remote_code=False, loader="auto"):
     )
 
 
-def load_flores(config):
+def load_flores(config, split=SPLIT):
     from datasets import load_dataset
 
-    ds = load_dataset(DATASET, config, split=SPLIT)
+    ds = load_dataset(DATASET, config, split=split)
     return [t if t is not None else "" for t in ds["text"]]
 
 
@@ -383,6 +389,13 @@ def main():
             continue
         corpora[lang] = sents
         parallel.add(lang)
+    dev_only = set()
+    for lang, config in DEV_ONLY.items():
+        try:
+            corpora[lang] = load_flores(config, split="dev")
+            dev_only.add(lang)
+        except Exception as e:
+            print(f"[skip] {lang} ({config}): {str(e).splitlines()[0][:120]}")
     for spec in args.extra:
         name, _, path = spec.partition("=")
         corpora[name.strip()] = load_textfile(path.strip())
@@ -404,10 +417,13 @@ def main():
     rows = []
     for lang, sents in corpora.items():
         for name, tok in tokenizers.items():
-            row = {"language": lang, "tokenizer": name, **count_metrics(tok, sents)}
+            split = SPLIT if lang in parallel else "dev" if lang in dev_only else "extra"
+            row = {"language": lang, "tokenizer": name, "split": split,
+                   **count_metrics(tok, sents)}
             row.update(boundary_metrics(tok, sents[: args.boundary_sentences]))
             row["roundtrip_exact"] = roundtrip_ok(tok, sents[: args.boundary_sentences])
-            row["report_tokens_per_char"] = REPORT_TABLE15.get(lang, {}).get(name)
+            base = lang.replace(" (dev split)", "")
+            row["report_tokens_per_char"] = REPORT_TABLE15.get(base, {}).get(name)
             rows.append(row)
             print(f"       {lang:<28} {name:<10} tok/char {row['tokens_per_char']:.3f}")
     df = pd.DataFrame(rows)
