@@ -1,0 +1,8 @@
+transformers>=4.45
+tokenizers
+sentencepiece
+protobuf
+datasets
+pandas
+matplotlib
+regex
