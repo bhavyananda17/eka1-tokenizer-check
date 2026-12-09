@@ -1,0 +1,38 @@
+{
+  "dataset": "openlanguagedata/flores_plus",
+  "split": "devtest",
+  "tokenizers": {
+    "EKA-1": {
+      "repo": "soketlabs/EKA-1",
+      "revision": "f343b6eb2a921471ea4af90c1e8946bc6705c7d8",
+      "loader": "fast",
+      "vocab_size": 256000
+    },
+    "Sarvam": {
+      "repo": "sarvamai/sarvam-105b",
+      "revision": "abe264bdb8fb2244daadaa59ebc2020b3c139e89",
+      "loader": "auto",
+      "vocab_size": 262144
+    },
+    "Qwen3": {
+      "repo": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "loader": "auto",
+      "vocab_size": 151669
+    },
+    "Llama-3.1": {
+      "repo": "meta-llama/Llama-3.1-8B",
+      "revision": "d04e592bb4f6aa9cfee91e2e20afa771667e1d4b",
+      "loader": "auto",
+      "vocab_size": 128256
+    },
+    "Gemma": {
+      "repo": "google/gemma-4-E4B-it",
+      "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+      "loader": "auto",
+      "vocab_size": 262144
+    }
+  },
+  "max_sentences": null,
+  "boundary_sentences": 200
+}

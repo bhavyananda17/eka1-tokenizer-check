@@ -1,0 +1,257 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[transformers] Loading a SarvamMLA config in the deprecated format (found head_dim, rope_scaling.type='deepseek_yarn'). It has been converted to the DeepSeek-V3 format; re-save it with `config.save_pretrained()` to update it.
+[transformers] The explicitly set RoPE scaling factor (config.rope_parameters['factor'] = 40) does not match the ratio implicitly set by other parameters (implicit factor = post-yarn context length / pre-yarn context length = config.max_position_embeddings / config.rope_parameters['original_max_position_embeddings'] = 32.0). Using the explicit factor (40) in YaRN. This may cause unexpected behaviour in model usage, please correct the 'original_max_position_embeddings' fields in the model config.
+[ok]   EKA-1: soketlabs/EKA-1 (vocab 256000)
+[ok]   Sarvam: sarvamai/sarvam-105b (vocab 262144)
+[ok]   Qwen3: Qwen/Qwen3-8B (vocab 151669)
+[ok]   Llama-3.1: meta-llama/Llama-3.1-8B (vocab 128256)
+[ok]   Gemma: google/gemma-4-E4B-it (vocab 262144)
+[skip] Dogri (doi_Deva): BuilderConfig 'doi_Deva' not found. Available: ['default', 'ace_Arab', 'ace_Latn', 'acm_Arab', 'acq_Arab', 'aeb_Arab', '
+[ok]   English: 1012 sentences
+[ok]   Hindi: 1012 sentences
+[ok]   Bengali: 1012 sentences
+[ok]   Marathi: 1012 sentences
+[ok]   Telugu: 1012 sentences
+[ok]   Tamil: 1012 sentences
+[ok]   Gujarati: 1012 sentences
+[ok]   Urdu: 1012 sentences
+[ok]   Kannada: 1012 sentences
+[ok]   Odia: 1012 sentences
+[ok]   Malayalam: 1012 sentences
+[ok]   Punjabi: 1012 sentences
+[ok]   Assamese: 1012 sentences
+[ok]   Maithili: 1012 sentences
+[ok]   Santali: 1012 sentences
+[ok]   Kashmiri: 1012 sentences
+[ok]   Nepali: 1012 sentences
+[ok]   Sindhi: 1012 sentences
+[ok]   Manipuri (Bengali script): 1012 sentences
+[ok]   Manipuri (Meitei script): 1012 sentences
+[ok]   Sanskrit: 1012 sentences
+[ok]   Konkani (dev split): 997 sentences
+[ok]   Bodo (dev split): 997 sentences
+       English                      EKA-1      tok/char 0.221
+       English                      Sarvam     tok/char 0.206
+       English                      Qwen3      tok/char 0.209
+       English                      Llama-3.1  tok/char 0.206
+       English                      Gemma      tok/char 0.205
+       Hindi                        EKA-1      tok/char 0.302
+       Hindi                        Sarvam     tok/char 0.271
+       Hindi                        Qwen3      tok/char 0.931
+       Hindi                        Llama-3.1  tok/char 0.523
+       Hindi                        Gemma      tok/char 0.271
+       Bengali                      EKA-1      tok/char 0.318
+       Bengali                      Sarvam     tok/char 0.254
+       Bengali                      Qwen3      tok/char 1.076
+       Bengali                      Llama-3.1  tok/char 1.212
+       Bengali                      Gemma      tok/char 0.254
+       Marathi                      EKA-1      tok/char 0.274
+       Marathi                      Sarvam     tok/char 0.284
+       Marathi                      Qwen3      tok/char 0.958
+       Marathi                      Llama-3.1  tok/char 0.571
+       Marathi                      Gemma      tok/char 0.284
+       Telugu                       EKA-1      tok/char 0.305
+       Telugu                       Sarvam     tok/char 0.297
+       Telugu                       Qwen3      tok/char 1.458
+       Telugu                       Llama-3.1  tok/char 1.700
+       Telugu                       Gemma      tok/char 0.363
+       Tamil                        EKA-1      tok/char 0.257
+       Tamil                        Sarvam     tok/char 0.258
+       Tamil                        Qwen3      tok/char 1.095
+       Tamil                        Llama-3.1  tok/char 1.348
+       Tamil                        Gemma      tok/char 0.258
+       Gujarati                     EKA-1      tok/char 0.326
+       Gujarati                     Sarvam     tok/char 0.321
+       Gujarati                     Qwen3      tok/char 1.472
+       Gujarati                     Llama-3.1  tok/char 1.647
+       Gujarati                     Gemma      tok/char 0.399
+       Urdu                         EKA-1      tok/char 0.319
+       Urdu                         Sarvam     tok/char 0.317
+       Urdu                         Qwen3      tok/char 0.669
+       Urdu                         Llama-3.1  tok/char 0.643
+       Urdu                         Gemma      tok/char 0.317
+       Kannada                      EKA-1      tok/char 0.287
+       Kannada                      Sarvam     tok/char 0.296
+       Kannada                      Qwen3      tok/char 1.385
+       Kannada                      Llama-3.1  tok/char 1.743
+       Kannada                      Gemma      tok/char 0.378
+       Odia                         EKA-1      tok/char 0.291
+       Odia                         Sarvam     tok/char 0.288
+       Odia                         Qwen3      tok/char 1.987
+       Odia                         Llama-3.1  tok/char 2.451
+       Odia                         Gemma      tok/char 0.706
+       Malayalam                    EKA-1      tok/char 0.299
+       Malayalam                    Sarvam     tok/char 0.296
+       Malayalam                    Qwen3      tok/char 1.336
+       Malayalam                    Llama-3.1  tok/char 1.626
+       Malayalam                    Gemma      tok/char 0.336
+       Punjabi                      EKA-1      tok/char 0.365
+       Punjabi                      Sarvam     tok/char 0.317
+       Punjabi                      Qwen3      tok/char 1.506
+       Punjabi                      Llama-3.1  tok/char 1.591
+       Punjabi                      Gemma      tok/char 0.547
+       Assamese                     EKA-1      tok/char 0.350
+       Assamese                     Sarvam     tok/char 0.432
+       Assamese                     Qwen3      tok/char 1.181
+       Assamese                     Llama-3.1  tok/char 1.319
+       Assamese                     Gemma      tok/char 0.432
+       Maithili                     EKA-1      tok/char 0.323
+       Maithili                     Sarvam     tok/char 0.343
+       Maithili                     Qwen3      tok/char 0.936
+       Maithili                     Llama-3.1  tok/char 0.543
+       Maithili                     Gemma      tok/char 0.343
+       Santali                      EKA-1      tok/char 0.476
+       Santali                      Sarvam     tok/char 0.351
+       Santali                      Qwen3      tok/char 1.762
+       Santali                      Llama-3.1  tok/char 2.477
+       Santali                      Gemma      tok/char 1.019
+       Kashmiri                     EKA-1      tok/char 0.513
+       Kashmiri                     Sarvam     tok/char 0.507
+       Kashmiri                     Qwen3      tok/char 0.759
+       Kashmiri                     Llama-3.1  tok/char 0.710
+       Kashmiri                     Gemma      tok/char 0.507
+       Nepali                       EKA-1      tok/char 0.278
+       Nepali                       Sarvam     tok/char 0.327
+       Nepali                       Qwen3      tok/char 0.961
+       Nepali                       Llama-3.1  tok/char 0.553
+       Nepali                       Gemma      tok/char 0.327
+       Sindhi                       EKA-1      tok/char 0.365
+       Sindhi                       Sarvam     tok/char 0.459
+       Sindhi                       Qwen3      tok/char 0.657
+       Sindhi                       Llama-3.1  tok/char 0.650
+       Sindhi                       Gemma      tok/char 0.459
+       Manipuri (Bengali script)    EKA-1      tok/char 0.523
+       Manipuri (Bengali script)    Sarvam     tok/char 0.497
+       Manipuri (Bengali script)    Qwen3      tok/char 1.132
+       Manipuri (Bengali script)    Llama-3.1  tok/char 1.325
+       Manipuri (Bengali script)    Gemma      tok/char 0.497
+       Manipuri (Meitei script)     EKA-1      tok/char 2.676
+       Manipuri (Meitei script)     Sarvam     tok/char 0.342
+       Manipuri (Meitei script)     Qwen3      tok/char 2.540
+       Manipuri (Meitei script)     Llama-3.1  tok/char 2.537
+       Manipuri (Meitei script)     Gemma      tok/char 1.916
+       Sanskrit                     EKA-1      tok/char 0.324
+       Sanskrit                     Sarvam     tok/char 0.374
+       Sanskrit                     Qwen3      tok/char 0.971
+       Sanskrit                     Llama-3.1  tok/char 0.558
+       Sanskrit                     Gemma      tok/char 0.374
+       Konkani (dev split)          EKA-1      tok/char 0.338
+       Konkani (dev split)          Sarvam     tok/char 0.397
+       Konkani (dev split)          Qwen3      tok/char 0.967
+       Konkani (dev split)          Llama-3.1  tok/char 0.572
+       Konkani (dev split)          Gemma      tok/char 0.397
+       Bodo (dev split)             EKA-1      tok/char 0.415
+       Bodo (dev split)             Sarvam     tok/char 0.448
+       Bodo (dev split)             Qwen3      tok/char 0.977
+       Bodo (dev split)             Llama-3.1  tok/char 0.580
+       Bodo (dev split)             Gemma      tok/char 0.448
+
+Tokens per character (lower is better):
+tokenizer                  EKA-1  Gemma  Llama-3.1  Qwen3  Sarvam
+language                                                         
+English                    0.221  0.205      0.206  0.209   0.206
+Hindi                      0.302  0.271      0.523  0.931   0.271
+Bengali                    0.318  0.254      1.212  1.076   0.254
+Marathi                    0.274  0.284      0.571  0.958   0.284
+Telugu                     0.305  0.363      1.700  1.458   0.297
+Tamil                      0.257  0.258      1.348  1.095   0.258
+Gujarati                   0.326  0.399      1.647  1.472   0.321
+Urdu                       0.319  0.317      0.643  0.669   0.317
+Kannada                    0.287  0.378      1.743  1.385   0.296
+Odia                       0.291  0.706      2.451  1.987   0.288
+Malayalam                  0.299  0.336      1.626  1.336   0.296
+Punjabi                    0.365  0.547      1.591  1.506   0.317
+Assamese                   0.350  0.432      1.319  1.181   0.432
+Maithili                   0.323  0.343      0.543  0.936   0.343
+Santali                    0.476  1.019      2.477  1.762   0.351
+Kashmiri                   0.513  0.507      0.710  0.759   0.507
+Nepali                     0.278  0.327      0.553  0.961   0.327
+Sindhi                     0.365  0.459      0.650  0.657   0.459
+Manipuri (Bengali script)  0.523  0.497      1.325  1.132   0.497
+Manipuri (Meitei script)   2.676  1.916      2.537  2.540   0.342
+Sanskrit                   0.324  0.374      0.558  0.971   0.374
+Konkani (dev split)        0.338  0.397      0.572  0.967   0.397
+Bodo (dev split)           0.415  0.448      0.580  0.977   0.448
+
+Words per 64K tokens (higher is better):
+tokenizer                    EKA-1    Gemma  Llama-3.1    Qwen3   Sarvam
+language                                                                
+English                    49180.0  52936.0    52825.0  51964.0  52920.0
+Hindi                      42421.0  47311.0    24529.0  13780.0  47311.0
+Bengali                    31109.0  38931.0     8171.0   9209.0  38926.0
+Marathi                    34253.0  32991.0    16420.0   9792.0  32991.0
+Telugu                     27519.0  23055.0     4928.0   5747.0  28185.0
+Tamil                      27763.0  27601.0     5291.0   6512.0  27601.0
+Gujarati                   33258.0  27135.0     6572.0   7354.0  33702.0
+Urdu                       43795.0  44027.0    21701.0  20840.0  44027.0
+Kannada                    26653.0  20221.0     4384.0   5521.0  25829.0
+Odia                       32736.0  13507.0     3891.0   4800.0  33138.0
+Malayalam                  21918.0  19525.0     4030.0   4902.0  22118.0
+Punjabi                    34826.0  23243.0     7998.0   8447.0  40181.0
+Assamese                   28655.0  23250.0     7609.0   8498.0  23250.0
+Maithili                   38553.0  36289.0    22932.0  13314.0  36289.0
+Santali                    23699.0  11071.0     4553.0   6398.0  32086.0
+Kashmiri                   23323.0  23612.0    16854.0  15758.0  23611.0
+Nepali                     34729.0  29569.0    17462.0  10049.0  29566.0
+Sindhi                     38084.0  30260.0    21388.0  21146.0  30260.0
+Manipuri (Bengali script)  17661.0  18564.0     6970.0   8157.0  18564.0
+Manipuri (Meitei script)    3578.0   4997.0     3773.0   3768.0  27959.0
+Sanskrit                   26782.0  23179.0    15537.0   8935.0  23179.0
+Konkani (dev split)        28350.0  24151.0    16755.0   9903.0  24151.0
+Bodo (dev split)           21371.0  19814.0    15292.0   9078.0  19814.0
+
+Characters split across tokens (lower is better):
+tokenizer                  EKA-1  Gemma  Llama-3.1  Qwen3  Sarvam
+language                                                         
+English                    0.000  0.000      0.000  0.000   0.000
+Hindi                      0.001  0.000      0.001  0.291   0.000
+Bengali                    0.014  0.000      0.582  0.414   0.000
+Marathi                    0.000  0.000      0.012  0.317   0.000
+Telugu                     0.001  0.001      0.931  0.659   0.000
+Tamil                      0.000  0.000      0.663  0.388   0.000
+Gujarati                   0.001  0.000      0.953  0.746   0.000
+Urdu                       0.000  0.000      0.139  0.001   0.000
+Kannada                    0.001  0.000      0.957  0.557   0.000
+Odia                       0.002  0.002      0.956  0.945   0.000
+Malayalam                  0.000  0.000      0.812  0.496   0.000
+Punjabi                    0.010  0.000      0.953  0.825   0.000
+Assamese                   0.015  0.000      0.676  0.493   0.000
+Maithili                   0.001  0.000      0.001  0.303   0.000
+Santali                    0.005  0.014      0.974  0.912   0.000
+Kashmiri                   0.046  0.025      0.161  0.067   0.025
+Nepali                     0.000  0.000      0.006  0.318   0.000
+Sindhi                     0.001  0.000      0.121  0.038   0.000
+Manipuri (Bengali script)  0.019  0.000      0.644  0.411   0.000
+Manipuri (Meitei script)   0.166  0.292      0.967  0.967   0.000
+Sanskrit                   0.000  0.000      0.017  0.324   0.000
+Konkani (dev split)        0.000  0.000      0.015  0.332   0.000
+Bodo (dev split)           0.000  0.000      0.005  0.328   0.000
+
+Aksharas containing a token boundary (lower is better):
+tokenizer                  EKA-1  Gemma  Llama-3.1  Qwen3  Sarvam
+language                                                         
+English                      NaN    NaN        NaN    NaN     NaN
+Hindi                      0.064  0.040      0.598  0.773   0.040
+Bengali                    0.085  0.069      0.929  0.818   0.069
+Marathi                    0.079  0.072      0.636  0.806   0.072
+Telugu                     0.114  0.148      1.000  0.888   0.115
+Tamil                      0.093  0.092      1.000  0.875   0.092
+Gujarati                   0.092  0.135      1.000  0.869   0.083
+Urdu                         NaN    NaN        NaN    NaN     NaN
+Kannada                    0.110  0.217      1.000  0.782   0.141
+Odia                       0.064  0.441      1.000  0.990   0.066
+Malayalam                  0.145  0.141      1.000  0.788   0.126
+Punjabi                    0.087  0.251      1.000  0.880   0.076
+Assamese                   0.078  0.171      0.982  0.842   0.171
+Maithili                   0.054  0.064      0.493  0.698   0.064
+Santali                    0.002  0.014      1.000  0.935   0.000
+Kashmiri                     NaN    NaN        NaN    NaN     NaN
+Nepali                     0.060  0.082      0.604  0.813   0.082
+Sindhi                       NaN    NaN        NaN    NaN     NaN
+Manipuri (Bengali script)  0.183  0.250      0.961  0.795   0.250
+Manipuri (Meitei script)   0.617  0.649      1.000  1.000   0.070
+Sanskrit                   0.181  0.203      0.664  0.828   0.203
+Konkani (dev split)        0.132  0.167      0.608  0.779   0.167
+Bodo (dev split)           0.132  0.185      0.693  0.875   0.185
+
+Saved results to results/
