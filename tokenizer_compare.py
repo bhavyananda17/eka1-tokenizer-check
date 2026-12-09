@@ -37,13 +37,18 @@ import pandas as pd
 
 # Exact repo IDs. Pin a revision (commit hash) for reproducible results.
 TOKENIZERS = {
-    "EKA-1": {"repo": "soketlabs/EKA-1", "revision": None},
-    "Sarvam": {"repo": "sarvamai/sarvam-105b", "revision": None},
-    "Qwen3": {"repo": "Qwen/Qwen3-8B", "revision": None},
-    "Llama-3.1": {"repo": "meta-llama/Llama-3.1-8B", "revision": None},
+    "EKA-1": {"repo": "soketlabs/EKA-1",
+               "revision": "f343b6eb2a921471ea4af90c1e8946bc6705c7d8"},
+    "Sarvam": {"repo": "sarvamai/sarvam-105b",
+               "revision": "abe264bdb8fb2244daadaa59ebc2020b3c139e89"},
+    "Qwen3": {"repo": "Qwen/Qwen3-8B",
+               "revision": "b968826d9c46dd6066d109eabc6255188de91218"},
+    "Llama-3.1": {"repo": "meta-llama/Llama-3.1-8B",
+               "revision": "d04e592bb4f6aa9cfee91e2e20afa771667e1d4b"},
     # The report compares against Gemma-4. Use a Gemma-4 repo here if one
     # is available to you so the numbers line up with Table 15.
-    "Gemma": {"repo": "google/gemma-3-4b-it", "revision": None},
+    "Gemma": {"repo": "google/gemma-3-4b-it",
+               "revision": "093f9f388b31de276ce2de164bdc2081324b9767"},
 }
 REFERENCE = "EKA-1"
 
@@ -118,15 +123,14 @@ INDIC_SCRIPTS = (
 
 # ---------------------------------------------------------------- loading
 
-def load_tokenizer(repo, revision=None):
+def load_tokenizer(repo, revision=None, trust_remote_code=False):
+    # Never fall back to remote code silently. If a repo needs it, review
+    # its .py files and set "trust_remote_code": True in TOKENIZERS.
     from transformers import AutoTokenizer
 
-    try:
-        return AutoTokenizer.from_pretrained(repo, revision=revision)
-    except Exception:
-        return AutoTokenizer.from_pretrained(
-            repo, revision=revision, trust_remote_code=True
-        )
+    return AutoTokenizer.from_pretrained(
+        repo, revision=revision, trust_remote_code=trust_remote_code
+    )
 
 
 def load_flores(config):
@@ -348,7 +352,8 @@ def main():
         if not spec.get("repo"):
             continue
         try:
-            tok = load_tokenizer(spec["repo"], spec.get("revision"))
+            tok = load_tokenizer(spec["repo"], spec.get("revision"),
+                                 spec.get("trust_remote_code", False))
         except Exception as e:
             print(f"[fail] {name}: {e}")
             continue
