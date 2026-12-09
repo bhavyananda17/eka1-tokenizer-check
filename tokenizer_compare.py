@@ -37,8 +37,12 @@ import pandas as pd
 
 # Exact repo IDs. Pin a revision (commit hash) for reproducible results.
 TOKENIZERS = {
+    # AutoTokenizer reads config.json, whose model type (eka_v1) transformers
+    # does not know. The tokenizer itself is a plain tokenizer.json, so load
+    # it with PreTrainedTokenizerFast directly (no remote code).
     "EKA-1": {"repo": "soketlabs/EKA-1",
-               "revision": "f343b6eb2a921471ea4af90c1e8946bc6705c7d8"},
+               "revision": "f343b6eb2a921471ea4af90c1e8946bc6705c7d8",
+               "loader": "fast"},
     "Sarvam": {"repo": "sarvamai/sarvam-105b",
                "revision": "abe264bdb8fb2244daadaa59ebc2020b3c139e89"},
     "Qwen3": {"repo": "Qwen/Qwen3-8B",
@@ -122,11 +126,13 @@ INDIC_SCRIPTS = (
 
 # ---------------------------------------------------------------- loading
 
-def load_tokenizer(repo, revision=None, trust_remote_code=False):
+def load_tokenizer(repo, revision=None, trust_remote_code=False, loader="auto"):
     # Never fall back to remote code silently. If a repo needs it, review
     # its .py files and set "trust_remote_code": True in TOKENIZERS.
-    from transformers import AutoTokenizer
+    from transformers import AutoTokenizer, PreTrainedTokenizerFast
 
+    if loader == "fast":
+        return PreTrainedTokenizerFast.from_pretrained(repo, revision=revision)
     return AutoTokenizer.from_pretrained(
         repo, revision=revision, trust_remote_code=trust_remote_code
     )
@@ -352,7 +358,8 @@ def main():
             continue
         try:
             tok = load_tokenizer(spec["repo"], spec.get("revision"),
-                                 spec.get("trust_remote_code", False))
+                                 spec.get("trust_remote_code", False),
+                                 spec.get("loader", "auto"))
         except Exception as e:
             print(f"[fail] {name}: {e}")
             continue
@@ -362,7 +369,7 @@ def main():
             vocab = getattr(tok, "vocab_size", None)
         tokenizers[name] = tok
         provenance[name] = {"repo": spec["repo"], "revision": spec.get("revision") or "main",
-                            "vocab_size": vocab}
+                            "loader": spec.get("loader", "auto"), "vocab_size": vocab}
         print(f"[ok]   {name}: {spec['repo']} (vocab {vocab})")
     if not tokenizers:
         sys.exit("No tokenizers loaded.")
@@ -391,6 +398,8 @@ def main():
             corpora[l] = [corpora[l][i] for i in keep]
     for lang, sents in corpora.items():
         print(f"[ok]   {lang}: {len(sents)} sentences")
+    if not corpora:
+        sys.exit("No corpora loaded.")
 
     rows = []
     for lang, sents in corpora.items():
