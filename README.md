@@ -27,6 +27,25 @@ python tokenizer_compare.py --extra "Hinglish=hinglish.txt"
 
 Outputs go to `results/`: a CSV, `run_info.json` (repos, revisions, settings) and charts.
 
+## Results
+
+Full FLORES+ devtest run (1,012 sentences per language, revisions pinned in
+`results/run_info.json`). See [results/FINDINGS.md](results/FINDINGS.md) for the full write-up
+and caveats.
+
+- On the 10 high-resource Indic languages, EKA-1 and Sarvam are close: mean tokens per character
+  is 0.298 for EKA-1 and 0.288 for Sarvam. EKA-1 is lowest on Marathi, Tamil and Kannada, and
+  Sarvam is lowest or tied on the other 7. Table 15 has EKA-1 lowest on 9 of the 10.
+- EKA-1 has the lowest tokens per character on Assamese, Maithili, Nepali, Sindhi, Sanskrit,
+  Konkani and Bodo.
+- Manipuri in Meitei script is EKA-1's weakest case (2.676 tokens per character, vs 0.342 for
+  Sarvam).
+- Konkani and Bodo are only in the FLORES+ dev split, so they are measured there. Dogri is not in
+  FLORES+.
+
+Charts: `results/tokens_per_char.png`, `results/words_per_64k.png`,
+`results/relative_to_EKA-1.png`, `results/report_vs_flores.png`.
+
 ## Notes and limitations
 
 - FLORES+ is professionally translated text, mostly news and encyclopedic style. Numbers on
