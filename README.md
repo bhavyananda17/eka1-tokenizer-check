@@ -1,7 +1,7 @@
 # EKA-1 tokenizer: an independent check on FLORES+
 
-Compares the EKA-1 tokenizer (Soket AI) with Sarvam, Qwen3, Llama 3.1 and Gemma on the
-FLORES+ devtest set, which is independent of every model's training data.
+Compares the EKA-1 tokenizer (Soket AI) with Sarvam, Qwen3, Llama 3.1 and Gemma-4 on the
+FLORES+ devtest set, a public parallel benchmark that is separate from Soket's held-out data.
 
 ## Metrics
 
